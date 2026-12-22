@@ -1,0 +1,23 @@
+name: Build WinUI3
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore IronDock.WinUI3/IronDock.WinUI3.csproj
+      - name: Build x64
+        run: dotnet build IronDock.WinUI3/IronDock.WinUI3.csproj -c Release -p:Platform=x64 --no-restore
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IronDock-x64
+          path: IronDock.WinUI3/bin/x64/Release/net8.0-windows10.0.22621.0/
