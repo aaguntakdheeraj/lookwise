@@ -1,0 +1,5 @@
+SetWindowPos
+GetWindowLongPtrW
+SetWindowLongPtrW
+GetDpiForWindow
+GetSystemMetrics
