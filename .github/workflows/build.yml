@@ -15,13 +15,13 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Restore
-        run: dotnet restore LookWise.WinUI3/LookWise.WinUI3.csproj
+        run: dotnet restore LookWise.WinUI3.csproj
 
       - name: Build x64
-        run: dotnet build LookWise.WinUI3/LookWise.WinUI3.csproj -c Release -p:Platform=x64 --no-restore
+        run: dotnet build LookWise.WinUI3.csproj -c Release -p:Platform=x64 --no-restore
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: LookWise-x64
-          path: LookWise.WinUI3/bin/x64/Release/net8.0-windows10.0.22621.0/
+          path: bin/x64/Release/net8.0-windows10.0.22621.0/
